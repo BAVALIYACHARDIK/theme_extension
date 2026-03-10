@@ -1,3 +1,3 @@
-/* Content script styles
- * These styles are injected into the host page alongside the content script.
- */
+html, body {
+  background-color: #00008B !important;
+}

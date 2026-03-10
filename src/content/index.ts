@@ -1,4 +1,16 @@
-// Content script entry point
-// Injected into matching web pages
+function applyDarkBlue() {
+  const style = document.createElement('style');
+  style.id = 'ext-dark-bg';
+  style.textContent = `
+    html, body {
+      background-color: #00008B !important;
+    }
+  `;
+  (document.head || document.documentElement).appendChild(style);
+}
 
-export {};
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', applyDarkBlue);
+} else {
+  applyDarkBlue();
+}
